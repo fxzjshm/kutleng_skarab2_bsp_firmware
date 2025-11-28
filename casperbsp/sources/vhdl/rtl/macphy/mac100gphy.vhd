@@ -216,18 +216,18 @@ architecture rtl of mac100gphy is
         );
     end component axispacketbufferfifo;
 
-    component axis_stream_data_tx_ila is
-        port(
-            clk    : in STD_LOGIC;
-            probe0 : in STD_LOGIC_VECTOR(511 downto 0);
-            probe1 : in STD_LOGIC_VECTOR(63 downto 0);
-            probe2 : in STD_LOGIC_VECTOR(0 to 0);
-            probe3 : in STD_LOGIC_VECTOR(0 to 0);
-            probe4 : in STD_LOGIC_VECTOR(0 to 0);
-            probe5 : in STD_LOGIC_VECTOR(0 to 0);
-            probe6 : in STD_LOGIC_VECTOR(0 to 0)
-        );
-    end component axis_stream_data_tx_ila;
+--    component axis_stream_data_tx_ila is
+--        port(
+--            clk    : in STD_LOGIC;
+--            probe0 : in STD_LOGIC_VECTOR(511 downto 0);
+--            probe1 : in STD_LOGIC_VECTOR(63 downto 0);
+--            probe2 : in STD_LOGIC_VECTOR(0 to 0);
+--            probe3 : in STD_LOGIC_VECTOR(0 to 0);
+--            probe4 : in STD_LOGIC_VECTOR(0 to 0);
+--            probe5 : in STD_LOGIC_VECTOR(0 to 0);
+--            probe6 : in STD_LOGIC_VECTOR(0 to 0)
+--        );
+--    end component axis_stream_data_tx_ila;
     signal axis_tdata       : STD_LOGIC_VECTOR(511 downto 0);
     signal axis_tvalid      : STD_LOGIC;
     signal axis_tready      : STD_LOGIC;
@@ -302,17 +302,17 @@ begin
                 axis_prog_full  => lDataRateBackOff
             );
 
-        DecouplerIlAi : axis_stream_data_tx_ila
-            port map(
-                clk       => laxis_tx_clk,
-                probe0    => axis_tdata,
-                probe1    => axis_tkeep,
-                probe2(0) => axis_tready,
-                probe3(0) => axis_tlast,
-                probe4(0) => axis_tuser,
-                probe5(0) => axis_tvalid,
-                probe6(0) => lDataRateBackOff
-            );
+--        DecouplerIlAi : axis_stream_data_tx_ila
+--            port map(
+--                clk       => laxis_tx_clk,
+--                probe0    => axis_tdata,
+--                probe1    => axis_tkeep,
+--                probe2(0) => axis_tready,
+--                probe3(0) => axis_tlast,
+--                probe4(0) => axis_tuser,
+--                probe5(0) => axis_tvalid,
+--                probe6(0) => lDataRateBackOff
+--            );
 
         AXISDecoupleri : macaxisdecoupler
             port map(
