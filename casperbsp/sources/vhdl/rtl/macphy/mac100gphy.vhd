@@ -85,13 +85,13 @@ entity mac100gphy is
         axis_tx_tkeep                : out STD_LOGIC_VECTOR(63 downto 0);
         axis_tx_tlast                : out STD_LOGIC;
         -- User signal for errors and dropping of packets
-        axis_tx_tuser                : out STD_LOGIC;
+        axis_tx_tuser                : out STD_LOGIC
 
-        yellow_block_user_clk    : in STD_LOGIC;
-        yellow_block_rx_data     : out  STD_LOGIC_VECTOR(511 downto 0);
-        yellow_block_rx_valid    : out  STD_LOGIC;
-        yellow_block_rx_eof      : out  STD_LOGIC;
-        yellow_block_rx_overrun  : out STD_LOGIC
+        -- yellow_block_user_clk    : in STD_LOGIC;
+        -- yellow_block_rx_data     : out  STD_LOGIC_VECTOR(511 downto 0);
+        -- yellow_block_rx_valid    : out  STD_LOGIC;
+        -- yellow_block_rx_eof      : out  STD_LOGIC;
+        -- yellow_block_rx_overrun  : out STD_LOGIC
     );
 end entity mac100gphy;
 
@@ -164,12 +164,12 @@ architecture rtl of mac100gphy is
             axis_tx_tkeep                : out STD_LOGIC_VECTOR(63 downto 0);
             axis_tx_tlast                : out STD_LOGIC;
             -- User signal for errors and dropping of packets
-            axis_tx_tuser                : out STD_LOGIC;
-            yellow_block_user_clk    : in STD_LOGIC;
-            yellow_block_rx_data     : out  STD_LOGIC_VECTOR(511 downto 0);
-            yellow_block_rx_valid    : out  STD_LOGIC;
-            yellow_block_rx_eof      : out  STD_LOGIC;
-            yellow_block_rx_overrun  : out STD_LOGIC
+            axis_tx_tuser                : out STD_LOGIC
+            -- yellow_block_user_clk    : in STD_LOGIC;
+            -- yellow_block_rx_data     : out  STD_LOGIC_VECTOR(511 downto 0);
+            -- yellow_block_rx_valid    : out  STD_LOGIC;
+            -- yellow_block_rx_eof      : out  STD_LOGIC;
+            -- yellow_block_rx_overrun  : out STD_LOGIC
         );
     end component gmacqsfptop;
     component macaxisdecoupler is
@@ -389,12 +389,12 @@ begin
             axis_tx_tvalid               => axis_tx_tvalid,
             axis_tx_tkeep                => axis_tx_tkeep,
             axis_tx_tlast                => axis_tx_tlast,
-            axis_tx_tuser                => axis_tx_tuser,
-            yellow_block_user_clk        => yellow_block_user_clk,
-            yellow_block_rx_data         => yellow_block_rx_data,
-            yellow_block_rx_valid        => yellow_block_rx_valid,
-            yellow_block_rx_eof          => yellow_block_rx_eof,
-            yellow_block_rx_overrun      => yellow_block_rx_overrun
+            axis_tx_tuser                => axis_tx_tuser
+            -- yellow_block_user_clk        => yellow_block_user_clk,
+            -- yellow_block_rx_data         => yellow_block_rx_data,
+            -- yellow_block_rx_valid        => yellow_block_rx_valid,
+            -- yellow_block_rx_eof          => yellow_block_rx_eof,
+            -- yellow_block_rx_overrun      => yellow_block_rx_overrun
         );
 
 end architecture rtl;
