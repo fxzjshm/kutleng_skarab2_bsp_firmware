@@ -116,8 +116,8 @@ architecture rtl of udpdatastripper is
     signal VioThrottleMax         : std_logic_vector(G_ADDR_WIDTH - 1 downto 0);    
 begin
     UseLocalSlotID <= '0';
-    StripperEnable <= '0';
-    StripperClearEnable <= '0';
+    StripperEnable <= '1';
+    StripperClearEnable <= '1';
     
     RecvRingBufferAddress <= std_logic_vector(lRecvRingBufferAddress);
 

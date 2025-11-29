@@ -285,9 +285,9 @@ begin
             RxPacketSlotTypeStatus => open
         );
 
-    SynchStateProc : process(axis_app_clk)
+    SynchStateProc : process(axis_clk)
     begin
-        if rising_edge(axis_app_clk) then
+        if rising_edge(axis_clk) then
             if (axis_reset = '1') then
                 -- Initialize SM on reset
                 StateVariable <= InitialiseSt;
